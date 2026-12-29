@@ -1,0 +1,10 @@
+root       ::= tap | tap-hold | swipe | move-jump | zoom | wait
+tap        ::= "{\"action\":\"tap\",\"x\":" num ",\"y\":" num "}"
+tap-hold   ::= "{\"action\":\"tap\",\"x\":" num ",\"y\":" num ",\"duration_ms\":" num "}"
+swipe      ::= "{\"action\":\"swipe\",\"x1\":" num ",\"y1\":" num ",\"x2\":" num ",\"y2\":" num ",\"duration_ms\":" num "}"
+move-jump  ::= "{\"action\":\"move_jump\",\"x1\":" num ",\"y1\":" num ",\"x2\":" num ",\"y2\":" num ",\"duration_ms\":" num ",\"jump_ms\":" num "}"
+zoom       ::= "{\"action\":\"zoom\",\"dir\":\"" zdir "\",\"amount\":" znum "}"
+wait       ::= "{\"action\":\"wait\"}"
+zdir       ::= "in" | "out"
+znum       ::= "1" | "2" | "3"
+num        ::= [0-9] | [0-9][0-9] | [0-9][0-9][0-9] | "1000"

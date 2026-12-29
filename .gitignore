@@ -1,0 +1,31 @@
+# Models & Datasets
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.zip
+*.tar.gz
+
+# Media & Previews
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.webm
+previews/
+human_v10_dataset/
+recovery_v10_huawei/
+pack_v10_work/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Android build artifacts
+*.class
+*.dex
+out/
