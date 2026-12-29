@@ -62,6 +62,17 @@ android/PinchTool.java (rootless app_process MotionEvent injector)
 
 ---
 
+## Version Evolution (`V1 → V10`)
+
+See the full iterative engineering log and evaluation tables in **[CHANGELOG.md](CHANGELOG.md)**:
+
+- **V1–V6:** Initial ADB normalized `[0..1000]` pipeline, 30-sample fixed eval harness (`100%` JSON valid, `96.7%` fixed action acc on V5), and swipe augmentation ablations.
+- **V7 → V8.1:** Added GBNF grammar decoding (`100%` JSON valid) and expanded multi-game data + dual-agent recovery — cutting **unseen zero-shot tap median error by `59%`** (`431.9 → 176.9`), nearly **tripling `Hit ≤ 100`** (`11.8% → 35.0%`), and lifting zero-shot action accuracy from **`79.4% → 87.6%`** (`n = 97`).
+- **V9:** Expanded to **5 actions** (`+move_jump`, `+zoom`, `+tap duration_ms`), built rootless `PinchTool.java`, trained **414 LoRA layers** (Vision+Merger+LLM) on Modal H100 over `10,509` curated samples (`26` games), and achieved a **`3.6×` ARM inference speedup** (`108.0s → 29.6s`).
+- **V10 (In Progress):** Expanded to **7 actions** (`+move_tap`, `+move_swipe`), built Protocol-B multi-touch human recorder (`17/17` tests, anchor tracking, `>=45°` fast steering split), curated `3,948` human multi-touch samples, and added auto-preset Colab T4/L4/A100 training.
+
+---
+
 ## On-Device ARM Benchmark (V9, Huawei MatePad `MRDI-W09`)
 
 Tested with `roblox-vlm-v9.gguf` (`Q4_K_M`, `1.93 GB`), `t=8`, `--poll 100`, `--ctx 1024`:
